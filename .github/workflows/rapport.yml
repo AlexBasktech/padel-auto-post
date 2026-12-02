@@ -1,0 +1,25 @@
+name: Rapport quotidien Instagram
+
+on:
+  schedule:
+    # 22h00 heure de Paris (21h00 UTC en hiver : à décaler d'une heure au passage à l'heure d'été)
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Envoyer le rapport du soir
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_BASKTECH: ${{ secrets.IG_TOKEN_BASKTECH }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_TO: alex@basktech.io
+        run: python rapport.py
