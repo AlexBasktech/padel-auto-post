@@ -2,12 +2,13 @@ name: Post Instagram Padel du jour
 
 on:
   schedule:
-    # GitHub retarde ou saute parfois les tâches planifiées : trois déclenchements rapprochés
-    # (9h17, 9h47, 10h17 UTC, soit l'heure du Maroc). Le garde-fou de publish.py
+    # GitHub retarde ou saute parfois les tâches planifiées : trois déclenchements
+    # (9h00, 10h00, 13h00 heure de Paris, soit 8h, 9h et 12h UTC en hiver : à décaler
+    # d'une heure lors du passage à l'heure d'été). Le garde-fou de publish.py
     # empêche tout doublon : le premier qui passe publie, les suivants ne font rien.
-    - cron: "17 9 * * *"
-    - cron: "47 9 * * *"
-    - cron: "17 10 * * *"
+    - cron: "0 8 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
       post_date:
