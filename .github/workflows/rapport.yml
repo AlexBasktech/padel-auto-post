@@ -1,9 +1,8 @@
 name: Rapport quotidien Instagram
 
 on:
-  schedule:
-    # 22h00 heure de Paris (21h00 UTC en hiver : à décaler d'une heure au passage à l'heure d'été)
-    - cron: "0 21 * * *"
+  # Pas de planification GitHub (elle part à des heures aléatoires) : le rapport est lancé
+  # chaque soir à 22h par le Mac (launchd fr.padelautourdemoi.rapport-instagram).
   workflow_dispatch:
 
 jobs:
