@@ -158,6 +158,11 @@ def envoyer(sujet, texte):
 
 
 def main():
+    # GitHub peut lancer une tâche planifiée avec plusieurs heures de retard (ex. 4 déc. à 10h30 UTC).
+    # Le rapport part donc seulement de 21h à 23h59 heure de Paris ; le déclenchement de 21h UTC suffit.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (21 <= datetime.now(TZ).hour <= 23):
+        print("Déclenchement hors fenêtre du soir (21h-23h59 Paris) : rapport non envoyé.")
+        return
     aujourdhui = aujourdhui_dt().strftime("%Y-%m-%d")
     jour_fr = aujourdhui_dt().strftime("%d/%m/%Y")
     blocs = [f"Rapport Instagram du {jour_fr}", "=" * 40, ""]
